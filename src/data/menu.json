@@ -1,0 +1,267 @@
+{
+  "source": "https://instadelivery.com.br/capitaofrangotere",
+  "updatedAt": "2026-12-10",
+  "categories": [
+    {
+      "id": "melhores-da-casa",
+      "role": "promo",
+      "name": "Os melhores da casa",
+      "subtitle": "30% de desconto",
+      "sourceName": "Os melhores da casa , 30 % de desconto !",
+      "items": [
+        {
+          "id": 4472175,
+          "name": "Capitao bag stack de crean chesse",
+          "description": "Deliciosa tiras de frango na receita frango crocante com uma deliciosa maionese temperada não perca essa delícia de lanche... e con crean chesse , suculentos pedacos de frango , Com um tirar de frango frito crocante que juntos fazem uma combinação espacial com a maionese verde natural 100 % com o frango frito",
+          "price": 29.9,
+          "compareAtPrice": 38.9,
+          "image": "https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com/itens/17871692706a8609f660061.jpeg",
+          "flags": {}
+        },
+        {
+          "id": 4472178,
+          "name": "2 stack burguês + batata frita grátis",
+          "description": "Desfrute do nosso lançamento, o '2 Stack Burguês', um hambúrguer artesanal e inigualável feito pela casa. Cada hambúrguer pesa generosos 150 gramas, apresentando um frango frito super crocante e irresistível. O molho de bacon, cuidadosamente preparado pelo nosso renomado chef, é uma surpresa à parte que irá encantar seu paladar. O queijo suave, que desmancha na boca, adiciona uma camada extra de sabor e textura. Para completar, algumas rodelas de picles acrescentam um toque de acidez, tornando seu lanche ainda mais delicioso. Aproveite esta oferta especial, válida apenas no 'Dia de Hone'! E por mais 8,90, você leva outro hambúrguer! Uma oferta imperdível da categoria 'Os Melhores do Chef'. E leva uma super batata fritas recheada grátis para acompanhar seu pedido !!",
+          "price": 59.9,
+          "compareAtPrice": 100,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202403021505_8B73_i.jpg",
+          "flags": {}
+        }
+      ]
+    },
+    {
+      "id": "mais-vendidos",
+      "role": "bestSellers",
+      "name": "Mais vendidos do mês",
+      "subtitle": null,
+      "sourceName": "🔥 CAPITÃO FRANGO - OS MAIS VENDIDOS DO MÊS !!",
+      "items": [
+        {
+          "id": 4472184,
+          "name": "Capitão Super Master Supreme – até 5 pessoas",
+          "description": "Experimente o nosso porção  de frango frito e descubra o prazer de saborear essa deliciosa iguaria. Preparado com ingredientes frescos e crocante por fora, ele é uma escolha irresistível para quem deseja uma refeição prática e deliciosa e ela vai com anéis de cebola e cebola frita e deliciosos ovos de codorna \n*2 molho de brinde",
+          "price": 79.9,
+          "compareAtPrice": 100,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202508222055_5049_.jpeg",
+          "flags": { "promo": true, "bestSeller": true, "new": true }
+        },
+        {
+          "id": 4472179,
+          "name": "Combo Amigo – Frango Americano",
+          "description": "O frango frito no balde é um clássico que não pode faltar na sua mesa. Com ingredientes selecionados e tempero especial, nosso frango frito é preparado com muito cuidado para que você desfrute de um sabor incomparável.\n*350 de frango frito ,pode ir mais !\n*1 guaravita de brinde \n*2 molhos gratis",
+          "price": 59.9,
+          "compareAtPrice": 77,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306281049_A273_i.jpg",
+          "flags": {}
+        },
+        {
+          "id": 4472183,
+          "name": "Frango no Balde G + 2 Molhos da Casa Grátis",
+          "description": "Desfrute do nosso Frango no Balde M, uma autêntica delícia gastronômica. Apresentamos pedaços de frango frito incrivelmente crocantes por fora e suculentos por dentro, tornando este prato ideal para partilhar em ocasiões especiais com familiares ou amigos. Cada mordida é uma explosão de sabor, deixando um irresistível desejo de mais. O prato é composto por 600 gramas de frango e é acompanhado por dois molhos selecionados com esmero, projetados para acentuar ainda mais o sabor. Faz parte da nossa categoria 'Os Queridinhos com até 50% Off'. Não perca a oportunidade de experimentar!",
+          "price": 85.9,
+          "compareAtPrice": 100,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202402031513_725A_i.jpg",
+          "flags": {}
+        }
+      ]
+    },
+    {
+      "id": "combos-familia",
+      "role": "menu",
+      "name": "Combos Família e Amigos",
+      "subtitle": "2 a 5 pessoas",
+      "sourceName": "🧺 1. Combos Família e Amigos (2 a 5 pessoas)",
+      "items": [
+        {
+          "id": 4472196,
+          "name": "combo supreme  Gg  com anel de cebola + 1,5 antartica 2 Molhos",
+          "description": "Delicie-se com o nosso Capitão Supreme Gg, uma porção generosa de frango frito, empanado com esmero e frito até alcançar uma crocância externa irresistível, mantendo o interior suculento e saboroso. Acompanha batatas fritas, cuidadosamente selecionadas e fritas até obterem um tom dourado, proporcionando a textura crocante que todos adoram. Neste combo, incluímos também 150g de calabresa e 190g de anéis de cebola, ambos preparados com a mesma dedicação. E não para por aí! Receba 2 molhos exclusivos da casa, perfeitos para incrementar ainda mais seu prato. Para completar, um refrescante refrigerante Antártica ou Kuat de 500ml, totalmente grátis. Este combo, adequado para 2 a 5 pessoas, é perfeito para uma refeição rápida e saborosa, tornando sua experiência culinária verdadeiramente inesquecível. Aproveite agora com descontos de até 25% a 50% off!",
+          "price": 89.9,
+          "compareAtPrice": 100,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241717_OU5P_i.jpg",
+          "flags": { "promo": true, "bestSeller": true, "new": true, "freeDelivery": true }
+        },
+        {
+          "id": 4472197,
+          "name": "Combo supreme gg + Guaraná 1,5L",
+          "description": "Delicie-se com o nosso Capitão Supreme Gg, um combo perfeito para 2 a 5 pessoas. Este prato é uma combinação sublime de porções generosas de batatas fritas crocantes, frango frito irresistivelmente saboroso, calabresa grelhada com textura perfeita e ovos de codorna delicados. Com 500g de frango frito, 600g de batatas fritas, 250g de calabresa acebolada e 150g de ovos de codorna, é a refeição ideal para compartilhar com amigos e familiares. Para completar, oferecemos 1 refrigerante Antártica, Kuat ou Sukita de 1,5 litro e 2 molhos gratuitos. Experimente e descubra por que este combo é tão adorado pelos nossos clientes.",
+          "price": 98.9,
+          "compareAtPrice": 96,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241719_20Q0_i.jpg",
+          "flags": { "promo": true, "bestSeller": true, "new": true, "freeDelivery": true }
+        }
+      ]
+    },
+    {
+      "id": "porcoes",
+      "role": "menu",
+      "name": "Porções Clássicas",
+      "subtitle": "1 a 4 pessoas",
+      "sourceName": "🍟 2. Porções Clássicas (1 a 4 pessoas)",
+      "items": [
+        {
+          "id": 4472189,
+          "name": "Porção 1 – 1 a 3 Pessoas",
+          "description": "Experimente a nossa combinação clássica de frango frito crocante e batata frita dourada e deliciosos aneis de cebola . Cada pedaço de frango é preparado com ingredientes selecionados e temperado com especiarias deliciosas para dar um sabor incomparável, enquanto as batatas são fritas até ficarem crocantes por fora e macias por dentro. E uma super porcoes de aneis de cebola que vai dar um up no seu combo , Uma combinação perfeita para quem deseja um sabor autêntico e uma textura incrível.\n*200 gramas de batata \n*150 gramas de frango\n*100 gramas de anel de cebola",
+          "price": 65.9,
+          "compareAtPrice": 80,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241710_0Q53_i.jpg",
+          "flags": {}
+        },
+        {
+          "id": 4472190,
+          "name": "Porção 2– 2 a 3 Pessoas",
+          "description": "Desfrute da nossa deliciosa porção 'Capitão Nobre M', ideal para duas pessoas. Saboreie o frango frito, cuidadosamente empanado com temperos exclusivos e frito até atingir a perfeição crocante. Junte-se a isso, batatas fritas selecionadas, preparadas na hora e crocantes na medida certa. Acompanha dois molhos exclusivos como cortesia, intensificando ainda mais o sabor deste prato. Esse banquete de 700g, com 350g de frango frito e 350g de batata frita, é a opção perfeita para saciar sua fome de maneira satisfatória e deliciosa. Aproveite esta oferta, um verdadeiro deleite para o paladar.",
+          "price": 65.9,
+          "compareAtPrice": 80,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241712_80RW_i.jpg",
+          "flags": {}
+        },
+        {
+          "id": 4472191,
+          "name": "Porção 3– Capitão Nobre G até 4 pessoas",
+          "description": "Desfrute da experiência digna de um capitão com o nosso 'Capitão Nobre G', concebido para servir generosamente até 4 apreciadores de um bom prato. Este deleite irresistível consiste em 500 gramas de suculentos pedaços de frango, meticulosamente empanados e fritos até alcançarem uma crocância externa perfeita, preservando a suculência interna. Complementa-se com 500 gramas de batatas fritas, estaladiças e douradas, projetadas para agradar o paladar dos mais sofisticados gourmets. Para enriquecer ainda mais, oferecemos dois molhos especiais como cortesia, que se harmonizam divinamente com o prato. 'Capitão Nobre G' é a escolha perfeita para uma refeição rápida, deliciosa e memorável. Aproveite as nossas ofertas com até 50% de desconto e embarque nesta aventura gastronômica única!",
+          "price": 75.9,
+          "compareAtPrice": 100,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202308060135_748S_i.jpg",
+          "flags": {}
+        },
+        {
+          "id": 4472192,
+          "name": "Porção 4 – até 4 Pessoas",
+          "description": "Saboreie nossa sofisticada fusão de frango frito suculento e batatas fritas douradas, complementada com os irresistíveis anéis de cebola crocantes. Cada pedaço de frango é meticulosamente preparado com ingredientes de alta qualidade e temperado com especiarias premium, conferindo um sabor incomparável. As batatas são fritas cuidadosamente até a perfeição, crocantes por fora e tenras por dentro. Acrescentamos uma generosa porção de anéis de cebola, elevando a experiência deste prato a um novo patamar. Uma combinação equilibrada que agrada aos paladares mais exigentes com seu sabor autêntico e textura inigualável. Este prato inclui: 200 gramas de anéis de cebola, 200 gramas de calabresa, 380 gramas de frango frito e 380 gramas de batata frita. Aproveite esta delícia com até 50% de desconto, por apenas R$ 29,99, e não deixe de aproveitar a oferta adicional de até 25% de desconto.",
+          "price": 81.9,
+          "compareAtPrice": 99,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241711_P521_i.jpg",
+          "flags": {}
+        },
+        {
+          "id": 4472194,
+          "name": "Capitao super master , supreme , até 4 pessoas",
+          "description": "Experimente o nosso porção  de frango frito e descubra o prazer de saborear essa deliciosa iguaria. Preparado com ingredientes frescos e crocante por fora, ele é uma escolha irresistível para quem deseja uma refeição prática e deliciosa e ela vai com anéis de cebola e cebola frita e deliciosos ovos de codorna \n*2 molho de brinde",
+          "price": 81.9,
+          "compareAtPrice": 100,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202508222055_5049_.jpeg",
+          "flags": {}
+        },
+        {
+          "id": 4472182,
+          "name": "Capitão super master Gg , ate 6 pessoas",
+          "description": "Experimente o nosso porção  de frango frito e descubra o prazer de saborear essa deliciosa iguaria. Preparado com ingredientes frescos e crocante por fora, ele é uma escolha irresistível para quem deseja uma refeição prática e deliciosa e ela vai com anéis de cebola e cebola frita e deliciosos ovos de codorna \n*2 molho de brinde",
+          "price": 89.9,
+          "compareAtPrice": 120,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202508222054_KAFH_.jpeg",
+          "flags": { "promo": true, "bestSeller": true, "new": true }
+        },
+        {
+          "id": 4472193,
+          "name": "Porção 5 até 6 Pessoas",
+          "description": "O 'Capitão Nobre Gg Master Supreme' é uma opção divinal para grupos de até 5 pessoas. Com um peso variando entre 800g e 1,4kg, este prato é uma combinação sublime de batatas crocantes, frango frito suculento e saboroso, calabresa grelhada com textura perfeita e ovos de codorna deliciosamente macios. Perfeito para compartilhar entre amigos e familiares, este prato oferece uma experiência culinária que tornou-se amada por nossos clientes. O prato inclui: 500g de frango frito, 600g de batatas fritas, 250g de calabresa e 150g de ovos de codorna. Experimente e descubra por si mesmo o porquê desta combinação ser tão adorada. Aproveite nossas ofertas de até 25% e 50% off, com preços até 29,99.",
+          "price": 79.9,
+          "compareAtPrice": 100,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241714_8F08_i.jpg",
+          "flags": { "promo": true, "bestSeller": true, "new": true, "freeDelivery": true }
+        }
+      ]
+    },
+    {
+      "id": "baldes",
+      "role": "menu",
+      "name": "Frango no Balde",
+      "subtitle": "Premium e Tradicional",
+      "sourceName": "🍗 3. Frango no Balde (Premium e Tradicional)",
+      "items": [
+        {
+          "id": 4472185,
+          "name": "Frango no Balde P – até 2 Pessoas",
+          "description": "O frango frito no balde é um clássico que não pode faltar na sua mesa. Com ingredientes selecionados e tempero especial, nosso frango frito é preparado com muito cuidado para que você desfrute de um sabor incomparável.\n*300gramas de frango frito!\n*2 molho de brinde",
+          "price": 59.9,
+          "compareAtPrice": 65.9,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306230131_2Y3A_i.jpg",
+          "flags": {}
+        },
+        {
+          "id": 4472186,
+          "name": "Frango no Balde M – até 3 Pessoas",
+          "description": "Experimente o nosso balde de frango frito e descubra o prazer de saborear essa deliciosa iguaria. Preparado com ingredientes frescos e crocante por fora, ele é uma escolha irresistível para quem deseja uma refeição prática e deliciosa .\n600 gramas de frango no balde , pode ir mais !\n2 molhos de brinde",
+          "price": 69.9,
+          "compareAtPrice": 80,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202308060135_2DU0_i.jpg",
+          "flags": {}
+        },
+        {
+          "id": 4472187,
+          "name": "Frango no Balde G + 2 Molhos da Casa",
+          "description": "Saboreie a inigualável explosão de sabor do nosso Frango Frito Sassami Crocante Capitão. Nossas tenras tiras de peito de frango, também conhecidas como Sassami, são meticulosamente marinadas com nossa exclusiva e secreta receita capitão , proporcionando uma crocância irresistível e um sabor sem igual. Inspirado no estilo americano, este prato é generosamente servido em um balde, acompanhado de dois molhos cortesia de sua escolha, para enaltecer ainda mais essa magnífica experiência gastronômica. Prepare-se para se deliciar com um quilo de pura tentação. Perfeito para compartilhar entre 2 a 5 pessoas, este é o nosso Frango no Balde Premium.",
+          "price": 89.9,
+          "compareAtPrice": 100,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202302041249_G0K1_i.jpg",
+          "flags": { "promo": true, "bestSeller": true, "new": true }
+        },
+        {
+          "id": 4472188,
+          "name": "Balde da Indecisão",
+          "description": "Não sabe se quer frango ou batata? Fica tranquilo — esse balde tem os dois!\nDestaques:\n🍟 Combinação perfeita\n😂 Opção divertida e deliciosa\n\nImagens ilustrativas!\n* 200 gramas de batata fritas crocantes \n* 200 gramas de frango frito americano",
+          "price": 55.9,
+          "compareAtPrice": null,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202308060131_BY4H_i.jpg",
+          "flags": {}
+        }
+      ]
+    },
+    {
+      "id": "combos-especiais",
+      "role": "menu",
+      "name": "Combos Especiais",
+      "subtitle": null,
+      "sourceName": "🧃 4. Combos Especiais",
+      "items": [
+        {
+          "id": 4472200,
+          "name": "Combo Master P + Coca-Cola 1,5L + Brinde",
+          "description": "Capitao nobre  p 350 gramas de frango bem Crocante para te deixar com agua na boca vão no balde P que é  ate um pouco grande  + batata p com 350 Gramas de batata fritinha e sequinhas + 2 guaravita  + 1 molho do seu gosto grátis",
+          "price": 85.9,
+          "compareAtPrice": 80,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241721_2YHD_i.jpg",
+          "flags": {}
+        },
+        {
+          "id": 4472201,
+          "name": "Combo de balde M  + balde M en dobro , 2 litros de coca cola",
+          "description": "Capitao  nobre m que e 500 Gramas de tirinhas frango crocante com um super tempero que so a gente tem e por dentro do nosso frango e suculento por fora e uma textura de dar agua na boca eles vão  no balde M  +  batata m que e 450 Gramas de uma batata sequinha e crocante que Voce vai amar Tambem acompanha um balde M  + refrigerante Gurana 2 litros + 2 molhos do seu gosto",
+          "price": 115.9,
+          "compareAtPrice": 120,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241726_AFW3_i.jpg",
+          "flags": { "bestSeller": true, "new": true, "freeDelivery": true }
+        },
+        {
+          "id": 4472202,
+          "name": "Combo de balde G + balde G en dobro , 2 litros de coca cola",
+          "description": "Capitao nobre g 1 kilo de frango frito no super balde G maior que a gente tem o nosso frango e  crocante por fora e suculento por dentro com um super tempero da casa  +  batata g  com 800 gramas que mata a sua fome e sempre selecionadas que também vão no balde G mior que a gente tem  + Refrigerante 2 litros ou coca ou Guaraná ou sukita + 4molhos \n do seu gosto deixa 4 pessoas ate 5 satifeita",
+          "price": 134.9,
+          "compareAtPrice": 150,
+          "image": "https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202306241727_INCW_i.jpg",
+          "flags": { "promo": true, "bestSeller": true, "new": true, "freeDelivery": true }
+        }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "role": "menu",
+      "name": "Bebidas",
+      "subtitle": null,
+      "sourceName": "Bebidas",
+      "items": [
+        { "id": 4472212, "name": "Refrigerante Sukita Laranja 2l", "description": "Garrafa 2l", "price": 12.9, "compareAtPrice": null, "image": "https://static-images.ifood.com.br/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210180033_wbpbuohhkk.jpg", "flags": {} },
+        { "id": 4472207, "name": "Refrigerante Cola It! Garrafa 2l", "description": "Garrafa 2l", "price": 9.9, "compareAtPrice": null, "image": "https://static-images.ifood.com.br/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182328_5odq2xjv0p5.jpg", "flags": {} },
+        { "id": 4472208, "name": "Refrigerante de Uva Sukita 2l", "description": "Unidade 2 Litros", "price": 12.9, "compareAtPrice": null, "image": "https://static-images.ifood.com.br/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/20220620110930_2004.jpg", "flags": {} },
+        { "id": 4472206, "name": "Guaravita Natural 290ml", "description": "Unidade 290ml", "price": 3.4, "compareAtPrice": null, "image": "https://static-images.ifood.com.br/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210202140_8g8dbzxnc5t.jpg", "flags": {} },
+        { "id": 4472209, "name": "Refrigerante Guaraná It! Garrafa 2l", "description": "Garrafa 2l", "price": 9.9, "compareAtPrice": null, "image": "https://static-images.ifood.com.br/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202210182321_9tryb2ir3vd.jpg", "flags": {} },
+        { "id": 4472210, "name": "Refrigerante It! , escolha o sabor ou aleatório", "description": "Laranja \nUva\nGuaraná \nLimão \nCola \nVeja a disponibilidade", "price": 9.9, "compareAtPrice": null, "image": "https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com/itens/176512149769359dd915e8a.jpeg", "flags": {} },
+        { "id": 4472211, "name": "Refrigerante Laranja It! 2l", "description": "Garrafa 2l", "price": 9.9, "compareAtPrice": null, "image": "https://static-images.ifood.com.br/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202212051037_o0i8oo4qpfm.jpg", "flags": {} },
+        { "id": 4472203, "name": "Antártica 1,5", "description": "", "price": 12.9, "compareAtPrice": null, "image": "https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com/itens/177835714969ff939d143fb.jpeg", "flags": {} },
+        { "id": 4472205, "name": "Guaraná Antárctica 350ml", "description": "Lata 350ml", "price": 6.99, "compareAtPrice": null, "image": "https://static-images.ifood.com.br/pratos/820af392-002c-47b1-bfae-d7ef31743c7f/202301241118_8j4rz3pv6a7.jpg", "flags": {} }
+      ]
+    }
+  ]
+}

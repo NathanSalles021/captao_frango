@@ -1,0 +1,125 @@
+---
+import '../styles/global.css';
+import { getStore } from '../lib/data';
+import { links } from '../lib/links';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
+import MobileOrderBar from '../components/MobileOrderBar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  /** JSON-LD extra (ex.: Menu) */
+  structuredData?: Record<string, unknown>[];
+}
+
+const { title, description, ogImage, structuredData = [] } = Astro.props;
+const store = getStore();
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+
+const restaurant: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: store.name,
+  description: store.tagline,
+  image: ogImage ?? store.logo.src,
+  logo: store.logo.src,
+  telephone: store.phone,
+  servesCuisine: ['Frango frito', 'Fast food'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: store.address.street,
+    addressLocality: store.address.city,
+    addressRegion: store.address.state,
+    addressCountry: 'BR',
+    ...(store.address.postalCode ? { postalCode: store.address.postalCode } : {}),
+  },
+  sameAs: [links.instagram, store.orderUrl],
+  potentialAction: { '@type': 'OrderAction', target: store.orderUrl },
+  paymentAccepted: store.payments.join(', '),
+  currenciesAccepted: 'BRL',
+  ...(Astro.site ? { url: Astro.site.href, hasMenu: new URL('/cardapio', Astro.site).href } : {}),
+};
+
+if (store.hours.confirmed && store.hours.weekly) {
+  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  restaurant.openingHoursSpecification = store.hours.weekly.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.days.map((d) => `https://schema.org/${dayNames[d]}`),
+    opens: h.open,
+    closes: h.close,
+  }));
+}
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#0e0d0c" />
+    <link rel="icon" href={store.logo.src} />
+    <link rel="apple-touch-icon" href={store.logo.src} />
+
+    <meta property="og:type" content="restaurant.restaurant" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={store.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://static-images.ifood.com.br" crossorigin />
+    <link rel="preconnect" href="https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com" crossorigin />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" set:html={JSON.stringify([restaurant, ...structuredData])} />
+  </head>
+  <body class="grain min-h-dvh">
+    <a
+      href="#conteudo"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ambar focus:px-5 focus:py-3 focus:font-semibold focus:text-carvao"
+      >Pular para o conteúdo</a
+    >
+    <Header />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Footer />
+    <FloatingWhatsApp />
+    <MobileOrderBar />
+
+    <script>
+      // Revelação ao rolar
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Medição de cliques em "Pedir": envia para window.dataLayer se houver analytics configurado.
+      document.addEventListener('click', (ev) => {
+        const el = (ev.target as HTMLElement).closest<HTMLElement>('[data-track]');
+        if (!el) return;
+        const w = window as unknown as { dataLayer?: unknown[] };
+        w.dataLayer?.push({
+          event: el.dataset.track,
+          section: el.dataset.section ?? null,
+          product: el.dataset.product ?? null,
+        });
+      });
+    </script>
+  </body>
+</html>

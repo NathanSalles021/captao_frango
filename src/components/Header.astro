@@ -1,0 +1,116 @@
+---
+import Icon from './Icon.astro';
+import OrderButton from './OrderButton.astro';
+import OpenStatus from './OpenStatus.astro';
+import { getStore } from '../lib/data';
+
+const store = getStore();
+const nav = [
+  { href: '/#mais-vendidos', label: 'Mais vendidos' },
+  { href: '/cardapio', label: 'Cardápio' },
+  { href: '/#promocoes', label: 'Promoções' },
+  { href: '/#sobre', label: 'O restaurante' },
+  { href: '/#localizacao', label: 'Localização' },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-500 data-[scrolled]:border-linha/70 data-[scrolled]:bg-carvao/80 data-[scrolled]:backdrop-blur-xl"
+>
+  <div class="container-site flex h-18 items-center justify-between gap-6 py-3">
+    <a href="/" class="flex items-center gap-3" aria-label={`${store.name}, página inicial`}>
+      <img
+        src={store.logo.src}
+        alt=""
+        width="44"
+        height="44"
+        class="size-11 rounded-full ring-2 ring-brasa/40"
+        fetchpriority="high"
+      />
+      <span class="font-display-wide hidden text-lg uppercase leading-none sm:block">
+        Capitão Frango <span class="text-brasa">Terê</span>
+      </span>
+    </a>
+
+    <nav aria-label="Principal" class="hidden lg:block">
+      <ul class="flex items-center gap-8 text-sm font-medium text-creme/80">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} class="relative py-2 transition-colors hover:text-creme after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brasa after:transition-transform after:duration-300 hover:after:scale-x-100">
+                {n.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <div class="hidden md:block"><OpenStatus class="inline-flex" /></div>
+      <div class="hidden sm:block"><OrderButton section="header" size="sm" label="Pedir agora" /></div>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="group grid size-11 place-items-center rounded-full border border-linha text-creme lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Abrir menu"
+      >
+        <Icon name="menu" class="size-5 group-aria-expanded:hidden" />
+        <Icon name="close" class="hidden size-5 group-aria-expanded:block" />
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    hidden
+    class="h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-linha bg-carvao lg:hidden"
+  >
+    <nav aria-label="Menu móvel" class="container-site py-6">
+      <ul class="flex flex-col">
+        {
+          nav.map((n) => (
+            <li>
+              <a href={n.href} class="font-display-wide flex items-center justify-between border-b border-linha/60 py-4 text-2xl uppercase">
+                {n.label}
+                <Icon name="arrow" class="size-5 text-brasa" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <OrderButton section="mobile-menu" size="lg" label="Pedir agora" class="mt-6 w-full" />
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const toggle = document.getElementById('menu-toggle')!;
+  const menu = document.getElementById('mobile-menu')!;
+
+  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 24 || !menu.hasAttribute('hidden'));
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    document.body.style.overflow = open ? 'hidden' : '';
+    onScroll();
+  };
+  toggle.addEventListener('click', () => setOpen(menu.hasAttribute('hidden')));
+  menu.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hasAttribute('hidden')) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

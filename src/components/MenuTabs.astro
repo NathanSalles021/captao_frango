@@ -1,0 +1,95 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ProductCard from './ProductCard.astro';
+import { getMenuCategories, getMenuMeta } from '../lib/data';
+import { formatDate } from '../lib/format';
+
+const categories = getMenuCategories();
+const meta = getMenuMeta();
+---
+
+<section id="cardapio" class="border-y border-linha bg-grafite/40 py-20 sm:py-28" aria-labelledby="cardapio-title">
+  <div class="container-site">
+    <SectionHeading eyebrow="Cardápio" title="Escolha pela fome" id="cardapio-title">
+      Preços conforme o cardápio oficial em {formatDate(meta.updatedAt)}. Os valores finais são confirmados no pedido.
+    </SectionHeading>
+
+    <div class="-mx-5 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0">
+      <div role="tablist" aria-label="Categorias do cardápio" class="menu-tabs flex w-max gap-2">
+        {
+          categories.map((c, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${c.id}`}
+              aria-controls={`panel-${c.id}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class="rounded-full border border-linha px-5 py-2.5 text-sm font-semibold whitespace-nowrap text-creme/70 transition-colors duration-300 hover:text-creme aria-selected:border-brasa aria-selected:bg-brasa aria-selected:text-carvao"
+            >
+              {c.name}
+              <span class="ml-1 opacity-60">({c.items.length})</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      categories.map((c, i) => (
+        <div
+          role="tabpanel"
+          id={`panel-${c.id}`}
+          aria-labelledby={`tab-${c.id}`}
+          hidden={i !== 0}
+          tabindex="0"
+          class="menu-panel mt-8"
+        >
+          {c.subtitle && <p class="mb-6 text-sm text-cinza">{c.subtitle}</p>}
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {c.items.map((p, j) => (
+              <ProductCard product={p} section={`cardapio-${c.id}`} variant={c.id === 'bebidas' ? 'compact' : 'default'} revealDelay={(j % 3) * 80} />
+            ))}
+          </div>
+        </div>
+      ))
+    }
+
+    <div class="mt-12 text-center" data-reveal>
+      <a href="/cardapio" class="inline-flex items-center gap-2 font-semibold text-ambar underline-offset-4 hover:underline">
+        Ver o cardápio completo em uma página
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.menu-tabs [role="tab"]'));
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls')!)!;
+      panel.hidden = !on;
+      if (on) panel.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+    });
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', (e) => {
+      const k = e.key;
+      let n = -1;
+      if (k === 'ArrowRight') n = (i + 1) % tabs.length;
+      if (k === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
+      if (k === 'Home') n = 0;
+      if (k === 'End') n = tabs.length - 1;
+      if (n >= 0) {
+        e.preventDefault();
+        select(tabs[n], true);
+      }
+    });
+  });
+</script>

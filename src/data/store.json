@@ -1,0 +1,46 @@
+{
+  "name": "Capitão Frango Terê",
+  "tagline": "Frango empanado em sucrilhos, estilo americano",
+  "taglineSecondary": "Crocante e sequinho",
+  "logo": {
+    "src": "https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com/stores/logo/172554779566d9c513892a0_medium.png",
+    "width": 500,
+    "height": 500
+  },
+  "address": {
+    "street": "Rua Epitácio Pessoa, 645",
+    "neighborhood": "Jardim Pinheiros",
+    "city": "Teresópolis",
+    "state": "RJ",
+    "postalCode": null
+  },
+  "phone": "+5521969307070",
+  "whatsapp": "5521969307070",
+  "instagram": "capitaofrangotere",
+  "orderUrl": "https://instadelivery.com.br/capitaofrangotere",
+  "delivery": {
+    "freeDeliveryAbove": 150,
+    "estimatedTime": "30 a 40 minutos",
+    "takeOut": true
+  },
+  "payments": [
+    "PIX",
+    "Dinheiro",
+    "Cartão de débito (maquininha)",
+    "Cartão de crédito (maquininha)"
+  ],
+  "hours": {
+    "confirmed": false,
+    "weekly": null,
+    "conflict": [
+      { "source": "Instagram (bio)", "text": "Segunda a domingo, 11:00 às 23:30" },
+      { "source": "InstaDelivery (exibido em 10/12/2026)", "text": "12:50 - 22:50" }
+    ]
+  },
+  "about": null,
+  "sources": {
+    "instadelivery": "https://instadelivery.com.br/capitaofrangotere",
+    "instagram": "https://www.instagram.com/capitaofrangotere/"
+  },
+  "updatedAt": "2026-12-10"
+}

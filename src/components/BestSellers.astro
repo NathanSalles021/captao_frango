@@ -1,0 +1,23 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ProductCard from './ProductCard.astro';
+import { getBestSellers } from '../lib/data';
+const items = getBestSellers();
+---
+
+{
+  items.length > 0 && (
+    <section id="mais-vendidos" class="py-20 sm:py-28" aria-labelledby="mais-vendidos-title">
+      <div class="container-site">
+        <SectionHeading eyebrow="Os favoritos" title="Mais vendidos do mês" id="mais-vendidos-title">
+          Os pedidos que a casa destaca como campeões de vendas.
+        </SectionHeading>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {items.map((p, i) => (
+            <ProductCard product={p} section="mais-vendidos" variant="featured" revealDelay={i * 90} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

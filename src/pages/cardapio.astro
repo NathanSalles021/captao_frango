@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import OrderButton from '../components/OrderButton.astro';
+import { getCategories, getMenuMeta, getStore } from '../lib/data';
+import { cleanName, formatDate } from '../lib/format';
+
+const store = getStore();
+const meta = getMenuMeta();
+// Ordem: promoções e mais vendidos primeiro, depois as categorias do cardápio
+const categories = getCategories();
+
+const menuLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Menu',
+  name: `Cardápio ${store.name}`,
+  inLanguage: 'pt-BR',
+  hasMenuSection: categories.map((c) => ({
+    '@type': 'MenuSection',
+    name: c.name,
+    hasMenuItem: c.items.map((i) => ({
+      '@type': 'MenuItem',
+      name: cleanName(i.name),
+      ...(i.image ? { image: i.image } : {}),
+      offers: { '@type': 'Offer', price: i.price.toFixed(2), priceCurrency: 'BRL' },
+    })),
+  })),
+};
+---
+
+<BaseLayout
+  title={`Cardápio | ${store.name} - Delivery de frango em ${store.address.city}`}
+  description={`Cardápio completo do ${store.name}: frango no balde, porções, combos e bebidas. Peça online com entrega em ${store.address.city}.`}
+  ogImage={categories[0]?.items[0]?.image ?? undefined}
+  structuredData={[menuLd]}
+>
+  <section class="pt-32 pb-10 sm:pt-40">
+    <div class="container-site">
+      <p class="eyebrow">Cardápio completo</p>
+      <h1 class="font-display-wide mt-3 text-4xl uppercase leading-[0.98] sm:text-6xl">Tudo o que sai da nossa cozinha</h1>
+      <p class="mt-5 max-w-2xl text-cinza sm:text-lg">
+        Preços conforme o cardápio oficial em {formatDate(meta.updatedAt)}. Valores, disponibilidade e taxa de entrega
+        são confirmados no pedido.
+      </p>
+      <div class="mt-8"><OrderButton section="cardapio-hero" size="lg" label="Fazer meu pedido" /></div>
+    </div>
+  </section>
+
+  <nav aria-label="Categorias" class="sticky top-[4.5rem] z-30 border-y border-linha bg-carvao/85 backdrop-blur-xl">
+    <div class="container-site overflow-x-auto [scrollbar-width:none]">
+      <ul class="flex w-max gap-2 py-3">
+        {
+          categories.map((c) => (
+            <li>
+              <a href={`#${c.id}`} class="block rounded-full border border-linha px-4 py-2 text-sm font-semibold whitespace-nowrap text-creme/75 transition-colors hover:border-brasa hover:text-creme">
+                {c.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </nav>
+
+  {
+    categories.map((c) => (
+      <section id={c.id} class="scroll-mt-36 py-14" aria-labelledby={`${c.id}-title`}>
+        <div class="container-site">
+          <div class="mb-8 flex items-end justify-between gap-4 border-b border-linha pb-4" data-reveal>
+            <div>
+              <h2 id={`${c.id}-title`} class="font-display-wide text-2xl uppercase sm:text-3xl">{c.name}</h2>
+              {c.subtitle && <p class="mt-1 text-sm text-cinza">{c.subtitle}</p>}
+            </div>
+            <span class="shrink-0 whitespace-nowrap text-sm text-cinza">{c.items.length} {c.items.length === 1 ? 'item' : 'itens'}</span>
+          </div>
+          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {c.items.map((p, i) => (
+              <ProductCard product={p} section={`pagina-cardapio-${c.id}`} variant={c.id === 'bebidas' ? 'compact' : 'default'} revealDelay={(i % 3) * 80} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</BaseLayout>

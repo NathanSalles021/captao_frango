@@ -1,0 +1,85 @@
+---
+import Icon from './Icon.astro';
+import OrderButton from './OrderButton.astro';
+import { getStore, getMenuMeta } from '../lib/data';
+import { links, formatPhone } from '../lib/links';
+import { formatDate } from '../lib/format';
+
+const store = getStore();
+const meta = getMenuMeta();
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-linha bg-grafite/50 pb-28 pt-16 sm:pb-12">
+  <div class="container-site">
+    <div class="flex flex-col items-start justify-between gap-8 rounded-[2rem] border border-linha bg-gradient-to-br from-brasa/20 via-grafite to-grafite p-8 sm:flex-row sm:items-center sm:p-12">
+      <div>
+        <p class="font-display-wide text-3xl uppercase leading-none sm:text-4xl">Bateu a fome?</p>
+        <p class="mt-3 text-creme/75">Peça agora pelo InstaDelivery.</p>
+      </div>
+      <OrderButton section="footer-cta" size="lg" label="Fazer meu pedido" />
+    </div>
+
+    <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="lg:col-span-1">
+        <div class="flex items-center gap-3">
+          <img src={store.logo.src} alt="" width="48" height="48" loading="lazy" class="size-12 rounded-full" />
+          <p class="font-display-wide text-lg uppercase leading-tight">{store.name}</p>
+        </div>
+        <p class="mt-4 text-sm text-cinza">{store.tagline}.</p>
+      </div>
+
+      <nav aria-label="Rodapé">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-creme/60">Navegação</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><a class="hover:text-brasa" href="/#mais-vendidos">Mais vendidos</a></li>
+          <li><a class="hover:text-brasa" href="/cardapio">Cardápio completo</a></li>
+          <li><a class="hover:text-brasa" href="/#promocoes">Combos e promoções</a></li>
+          <li><a class="hover:text-brasa" href="/#sobre">O restaurante</a></li>
+          <li><a class="hover:text-brasa" href="/#localizacao">Localização</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-creme/60">Contato</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <a class="inline-flex items-center gap-2 hover:text-brasa" href={links.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-section="footer">
+              <Icon name="whatsapp" class="size-4" /> WhatsApp {formatPhone(store.phone)}
+            </a>
+          </li>
+          <li>
+            <a class="inline-flex items-center gap-2 hover:text-brasa" href={links.instagram} target="_blank" rel="noopener" data-track="instagram_click" data-section="footer">
+              <Icon name="instagram" class="size-4" /> @{store.instagram}
+            </a>
+          </li>
+          <li>
+            <a class="inline-flex items-center gap-2 hover:text-brasa" href={links.phone}>
+              <Icon name="phone" class="size-4" /> Ligar
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-creme/60">Endereço</h2>
+        <address class="mt-4 text-sm not-italic leading-relaxed text-creme/85">
+          {store.address.street}<br />
+          {store.address.neighborhood}<br />
+          {store.address.city} - {store.address.state}
+        </address>
+        <a class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ambar hover:underline" href={links.directions} target="_blank" rel="noopener" data-track="directions_click" data-section="footer">
+          Como chegar <Icon name="external" class="size-3.5" />
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-3 border-t border-linha pt-6 text-xs text-cinza sm:flex-row sm:justify-between">
+      <p>© {year} {store.name}. Todos os direitos reservados.</p>
+      <p>
+        Pedidos processados pelo InstaDelivery. Cardápio e preços conforme {' '}
+        <a href={meta.source} target="_blank" rel="noopener" class="underline hover:text-creme">cardápio oficial</a> em {formatDate(meta.updatedAt)}.
+      </p>
+    </div>
+  </div>
+</footer>

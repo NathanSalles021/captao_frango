@@ -1,0 +1,24 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ProductCard from './ProductCard.astro';
+import { getPromotions } from '../lib/data';
+const items = getPromotions(6);
+---
+
+{
+  items.length > 0 && (
+    <section id="promocoes" class="relative overflow-hidden py-20 sm:py-28" aria-labelledby="promocoes-title">
+      <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-0 -z-10 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-brasa/15 blur-[120px]" />
+      <div class="container-site">
+        <SectionHeading eyebrow="Combos e promoções" title="Para dividir com a galera" id="promocoes-title">
+          Ofertas ativas no cardápio oficial. Disponibilidade e valores confirmados no pedido.
+        </SectionHeading>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((p, i) => (
+            <ProductCard product={p} section="promocoes" revealDelay={(i % 3) * 90} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

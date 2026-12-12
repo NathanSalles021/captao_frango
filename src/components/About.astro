@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import Pending from './Pending.astro';
+import { getStore } from '../lib/data';
+import { formatPrice } from '../lib/format';
+
+interface Props {
+  image: string;
+  imageAlt: string;
+}
+const { image, imageAlt } = Astro.props;
+const store = getStore();
+const facts = [
+  { icon: 'star', title: 'A receita', text: `${store.tagline}. ${store.taglineSecondary ?? ''}`.trim() },
+  {
+    icon: 'bike',
+    title: 'Delivery',
+    text: [
+      store.delivery.estimatedTime && `Tempo estimado de ${store.delivery.estimatedTime}.`,
+      store.delivery.freeDeliveryAbove && `Entrega grátis em pedidos acima de ${formatPrice(store.delivery.freeDeliveryAbove)}.`,
+    ]
+      .filter(Boolean)
+      .join(' '),
+  },
+  store.delivery.takeOut && { icon: 'bag', title: 'Retirada', text: `Retire no balcão: ${store.address.street}, ${store.address.neighborhood}.` },
+  { icon: 'card', title: 'Pagamento', text: store.payments.join(', ') + '.' },
+].filter(Boolean) as { icon: 'star' | 'bike' | 'bag' | 'card'; title: string; text: string }[];
+---
+
+<section id="sobre" class="py-20 sm:py-28" aria-labelledby="sobre-title">
+  <div class="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div class="relative order-2 lg:order-1" data-reveal>
+      <div class="overflow-hidden rounded-[2rem] border border-linha">
+        <img src={image} alt={imageAlt} width="888" height="666" loading="lazy" decoding="async" class="aspect-[4/3.2] w-full object-cover" />
+      </div>
+      <div aria-hidden="true" class="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-to-br from-brasa/30 to-transparent blur-2xl"></div>
+    </div>
+
+    <div class="order-1 lg:order-2">
+      <div data-reveal>
+        <p class="eyebrow">O restaurante</p>
+        <h2 id="sobre-title" class="font-display-wide mt-3 text-3xl uppercase leading-[1.02] sm:text-5xl">
+          {store.name}
+        </h2>
+        {store.about && <p class="mt-5 text-lg leading-relaxed text-creme/80">{store.about}</p>}
+      </div>
+
+      {
+        !store.about && (
+          <div class="mt-6">
+            <Pending title="texto de apresentação">
+              Envie um texto curto com a história do restaurante (quem fundou, desde quando, o que torna a receita
+              especial). Preencha o campo <code>about</code> em <code>src/data/store.json</code>.
+            </Pending>
+          </div>
+        )
+      }
+
+      <dl class="mt-10 grid gap-6 sm:grid-cols-2">
+        {
+          facts.map((f, i) => (
+            <div class="rounded-2xl border border-linha bg-grafite/60 p-5" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <dt class="flex items-center gap-2 font-semibold">
+                <Icon name={f.icon} class="size-5 text-brasa" />
+                {f.title}
+              </dt>
+              <dd class="mt-2 text-sm leading-relaxed text-cinza">{f.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

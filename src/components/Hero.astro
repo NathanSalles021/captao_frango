@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+import OrderButton from './OrderButton.astro';
+import { getStore } from '../lib/data';
+import { formatPrice } from '../lib/format';
+
+interface Props {
+  image: string;
+  imageAlt: string;
+}
+const { image, imageAlt } = Astro.props;
+const store = getStore();
+const facts = [
+  store.delivery.estimatedTime && { icon: 'clock', label: 'Tempo estimado', value: store.delivery.estimatedTime },
+  store.delivery.freeDeliveryAbove && {
+    icon: 'bike',
+    label: 'Entrega grátis',
+    value: `acima de ${formatPrice(store.delivery.freeDeliveryAbove)}`,
+  },
+  store.delivery.takeOut && { icon: 'bag', label: 'Retirada', value: 'no local' },
+].filter(Boolean) as { icon: 'clock' | 'bike' | 'bag'; label: string; value: string }[];
+---
+
+<section class="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 lg:pb-28" aria-labelledby="hero-title">
+  <!-- brilho de brasa -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -right-40 top-10 -z-10 size-[42rem] rounded-full bg-brasa/25 blur-[140px] lg:right-0"
+  >
+  </div>
+  <div aria-hidden="true" class="pointer-events-none absolute -left-40 bottom-0 -z-10 size-[28rem] rounded-full bg-ambar/10 blur-[120px]"></div>
+
+  <div class="container-site grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+    <div class="hero-in">
+      <p class="eyebrow flex items-center gap-3">
+        <span class="h-px w-10 bg-ambar"></span>
+        {store.address.city} · {store.address.state}
+      </p>
+      <h1 id="hero-title" class="font-display-wide mt-6 text-[2.6rem] uppercase leading-[0.95] sm:text-6xl xl:text-7xl">
+        Frango empanado em <span class="text-brasa">sucrilhos</span>, estilo americano
+      </h1>
+      {
+        store.taglineSecondary && (
+          <p class="mt-6 text-lg text-creme/80 sm:text-xl">
+            {store.taglineSecondary}. Delivery e retirada em {store.address.city}.
+          </p>
+        )
+      }
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <OrderButton section="hero" size="lg" label="Fazer meu pedido" />
+        <a
+          href="/cardapio"
+          class="group inline-flex h-14 items-center justify-center gap-2 rounded-full border border-creme/25 px-8 font-semibold transition-colors hover:border-creme"
+        >
+          Ver cardápio
+          <Icon name="arrow" class="size-5 transition-transform duration-300 group-hover:translate-x-1" />
+        </a>
+      </div>
+
+      <dl class="mt-12 grid max-w-xl grid-cols-1 gap-4 border-t border-linha pt-8 sm:grid-cols-3">
+        {
+          facts.map((f) => (
+            <div class="flex items-start gap-3">
+              <Icon name={f.icon} class="mt-0.5 size-5 shrink-0 text-brasa" />
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-cinza">{f.label}</dt>
+                <dd class="mt-0.5 text-sm font-semibold">{f.value}</dd>
+              </div>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <div class="hero-in relative [animation-delay:.15s]">
+      <div class="relative overflow-hidden rounded-[2rem] border border-linha shadow-[0_40px_100px_-40px_rgba(255,106,19,.55)]">
+        <img
+          src={image}
+          alt={imageAlt}
+          width="1024"
+          height="939"
+          fetchpriority="high"
+          decoding="async"
+          class="aspect-[1/0.92] w-full object-cover"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-carvao/70 via-transparent to-carvao/10"></div>
+      </div>
+      <div
+        class="absolute -bottom-6 left-6 flex items-center gap-3 rounded-2xl border border-linha bg-carvao/85 px-5 py-4 backdrop-blur-xl sm:left-auto sm:-right-4"
+      >
+        <img src={store.logo.src} alt="" width="40" height="40" class="size-10 rounded-full" />
+        <div>
+          <p class="text-xs uppercase tracking-wider text-cinza">Peça pelo</p>
+          <p class="text-sm font-semibold">InstaDelivery</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-in {
+    animation: hero-in 0.9s var(--ease-brasa) both;
+  }
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+  }
+</style>

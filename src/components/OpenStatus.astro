@@ -1,0 +1,58 @@
+---
+/**
+ * Indicador "Aberto agora / Fechado". Só aparece quando o horário estiver
+ * confirmado em src/data/store.json (hours.confirmed = true).
+ */
+import { getStore } from '../lib/data';
+interface Props {
+  class?: string;
+}
+const { class: cls = '' } = Astro.props;
+const { hours } = getStore();
+const enabled = hours.confirmed && hours.weekly && hours.weekly.length > 0;
+---
+
+{
+  enabled && (
+    <span
+      class:list={['open-status items-center gap-2 rounded-full border border-linha px-3 py-1.5 text-xs font-medium text-creme/80', cls]}
+      data-hours={JSON.stringify(hours.weekly)}
+      hidden
+    >
+      <span class="relative flex size-2">
+        <span class="dot-ping absolute inline-flex size-full rounded-full opacity-70" />
+        <span class="dot relative inline-flex size-2 rounded-full" />
+      </span>
+      <span class="label" />
+    </span>
+  )
+}
+
+<script>
+  type Shift = { days: number[]; open: string; close: string };
+  const toMin = (s: string) => {
+    const [h, m] = s.split(':').map(Number);
+    return h * 60 + m;
+  };
+  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+  const day = now.getDay();
+  const mins = now.getHours() * 60 + now.getMinutes();
+
+  document.querySelectorAll<HTMLElement>('.open-status').forEach((el) => {
+    const shifts: Shift[] = JSON.parse(el.dataset.hours || '[]');
+    const open = shifts.some((s) => {
+      const o = toMin(s.open);
+      const c = toMin(s.close);
+      if (c > o) return s.days.includes(day) && mins >= o && mins < c;
+      // turno que passa da meia-noite
+      const prev = (day + 6) % 7;
+      return (s.days.includes(day) && mins >= o) || (s.days.includes(prev) && mins < c);
+    });
+    el.querySelector('.label')!.textContent = open ? 'Aberto agora' : 'Fechado agora';
+    el.querySelectorAll<HTMLElement>('.dot, .dot-ping').forEach((d) => (d.style.background = open ? '#3ddc84' : '#f2665c'));
+    if (!open) el.querySelector<HTMLElement>('.dot-ping')!.style.display = 'none';
+    else el.querySelector<HTMLElement>('.dot-ping')!.classList.add('animate-ping');
+    el.hidden = false;
+    el.style.display = '';
+  });
+</script>

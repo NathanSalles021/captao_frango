@@ -1,0 +1,95 @@
+---
+import OrderButton from './OrderButton.astro';
+import type { Product } from '../lib/data';
+import { cleanName, formatPrice } from '../lib/format';
+
+interface Props {
+  product: Product;
+  section: string;
+  variant?: 'default' | 'featured' | 'compact';
+  eager?: boolean;
+  revealDelay?: number;
+}
+const { product: p, section, variant = 'default', eager = false, revealDelay = 0 } = Astro.props;
+const name = cleanName(p.name);
+const badges = [
+  p.discount && { label: `-${p.discount.percent}%`, cls: 'bg-brasa text-carvao' },
+  p.flags.bestSeller && { label: 'Mais vendido', cls: 'bg-creme text-carvao' },
+  p.flags.freeDelivery && { label: 'Entrega grátis', cls: 'bg-carvao/80 text-ambar ring-1 ring-ambar/50' },
+].filter(Boolean) as { label: string; cls: string }[];
+const compact = variant === 'compact';
+---
+
+<article
+  class:list={[
+    'group relative flex overflow-hidden rounded-3xl border border-linha bg-grafite transition-[transform,border-color,box-shadow] duration-500 ease-[var(--ease-brasa)] hover:-translate-y-1.5 hover:border-brasa/50 hover:shadow-[0_30px_60px_-30px_rgba(255,106,19,.45)]',
+    compact ? 'flex-row items-center gap-4 p-3' : 'flex-col',
+  ]}
+  data-reveal
+  style={`--reveal-delay:${revealDelay}ms`}
+>
+  <div
+    class:list={[
+      'relative shrink-0 overflow-hidden bg-grafite-2',
+      compact ? 'size-24 rounded-2xl' : variant === 'featured' ? 'aspect-[4/3.4]' : 'aspect-[4/3]',
+    ]}
+  >
+    {
+      p.image ? (
+        <img
+          src={p.image}
+          alt={name}
+          width="800"
+          height="600"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          class="size-full object-cover transition-transform duration-700 ease-[var(--ease-brasa)] group-hover:scale-[1.06]"
+        />
+      ) : (
+        <div class="grid size-full place-items-center text-cinza text-xs">Foto em breve</div>
+      )
+    }
+    {
+      !compact && (
+        <>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-grafite via-transparent to-transparent" />
+          {badges.length > 0 && (
+            <ul class="absolute left-4 top-4 flex flex-wrap gap-2" aria-label="Destaques">
+              {badges.map((b) => (
+                <li class:list={['rounded-full px-3 py-1 text-xs font-bold', b.cls]}>{b.label}</li>
+              ))}
+            </ul>
+          )}
+        </>
+      )
+    }
+  </div>
+
+  <div class:list={['flex flex-1 flex-col', compact ? 'min-w-0 pr-1' : 'p-5 pt-2 sm:p-6 sm:pt-2']}>
+    <h3 class:list={['font-semibold leading-snug', compact ? 'text-base' : 'text-lg sm:text-xl']}>{name}</h3>
+    {
+      p.description && (
+        <p class:list={['mt-2 whitespace-pre-line text-sm text-cinza', compact ? 'line-clamp-2' : 'line-clamp-3']}>
+          {p.description}
+        </p>
+      )
+    }
+    <div class:list={['flex items-end justify-between gap-3', compact ? 'mt-2' : 'mt-auto pt-5']}>
+      <p class="flex flex-col">
+        {
+          p.discount && (
+            <span class="text-xs text-cinza line-through">
+              <span class="sr-only">De </span>
+              {formatPrice(p.discount.from)}
+            </span>
+          )
+        }
+        <span class:list={['font-display-wide text-brasa', compact ? 'text-lg' : 'text-2xl']}>
+          {p.discount && <span class="sr-only">por </span>}
+          {formatPrice(p.price)}
+        </span>
+      </p>
+      <OrderButton section={section} product={name} label="Pedir" size="sm" variant={compact ? 'outline' : 'solid'} />
+    </div>
+  </div>
+</article>

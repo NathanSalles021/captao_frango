@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+import { links } from '../lib/links';
+
+interface Props {
+  label?: string;
+  section: string;
+  product?: string;
+  size?: 'sm' | 'md' | 'lg';
+  variant?: 'solid' | 'outline';
+  class?: string;
+}
+const { label = 'Fazer pedido', section, product, size = 'md', variant = 'solid', class: cls = '' } = Astro.props;
+const sizes = { sm: 'h-10 px-4 text-sm', md: 'h-12 px-6 text-[0.95rem]', lg: 'h-14 px-8 text-base' };
+const variants = {
+  solid:
+    'bg-brasa text-carvao shadow-[0_10px_30px_-10px_rgba(255,106,19,.7)] hover:bg-ambar hover:shadow-[0_14px_40px_-10px_rgba(255,181,71,.7)]',
+  outline: 'border border-creme/25 text-creme hover:border-brasa hover:text-brasa',
+};
+const aria = product ? `Pedir ${product} no InstaDelivery (abre em nova aba)` : `${label} no InstaDelivery (abre em nova aba)`;
+---
+
+<a
+  href={links.order}
+  target="_blank"
+  rel="noopener"
+  aria-label={aria}
+  data-track="order_click"
+  data-section={section}
+  data-product={product}
+  class:list={[
+    'group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 ease-[var(--ease-brasa)] active:scale-[.97]',
+    sizes[size],
+    variants[variant],
+    cls,
+  ]}
+>
+  <Icon name="bag" class="size-[1.15em] transition-transform duration-300 group-hover:-rotate-6" />
+  <span>{label}</span>
+</a>

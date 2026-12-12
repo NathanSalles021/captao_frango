@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import Pending from './Pending.astro';
+import SectionHeading from './SectionHeading.astro';
+import { getReviews } from '../lib/data';
+import { formatDate } from '../lib/format';
+
+const reviews = getReviews();
+const has = reviews.items.length > 0;
+---
+
+{
+  has && (
+    <section id="avaliacoes" class="border-y border-linha bg-grafite/40 py-20 sm:py-28" aria-labelledby="avaliacoes-title">
+      <div class="container-site">
+        <SectionHeading eyebrow="Avaliações" title="Quem pediu, conta" id="avaliacoes-title">
+          {reviews.source && (
+            <>
+              Avaliações publicadas em{' '}
+              {reviews.sourceUrl ? (
+                <a href={reviews.sourceUrl} target="_blank" rel="noopener" class="text-ambar underline-offset-4 hover:underline">
+                  {reviews.source}
+                </a>
+              ) : (
+                reviews.source
+              )}
+              .
+            </>
+          )}
+        </SectionHeading>
+        <ul class="grid gap-6 md:grid-cols-3">
+          {reviews.items.map((r, i) => (
+            <li class="flex flex-col rounded-3xl border border-linha bg-grafite p-6" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+              <p class="flex gap-0.5 text-ambar" aria-label={`Nota ${r.rating} de 5`}>
+                {Array.from({ length: 5 }, (_, k) => (
+                  <Icon name="star" class:list={['size-4', k >= r.rating && 'opacity-25']} />
+                ))}
+              </p>
+              <blockquote class="mt-4 flex-1 leading-relaxed text-creme/85">“{r.text}”</blockquote>
+              <footer class="mt-5 text-sm">
+                <span class="font-semibold">{r.author}</span>
+                <span class="text-cinza"> · {formatDate(r.date)}</span>
+              </footer>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+{
+  !has && (
+    <div class="container-site py-10">
+      <Pending title="avaliações de clientes">
+        A seção fica oculta no site publicado até existirem avaliações reais. Adicione-as em
+        <code>src/data/reviews.json</code> com autor, nota, texto, data e a fonte (ex.: Google), com autorização para
+        publicar.
+      </Pending>
+    </div>
+  )
+}

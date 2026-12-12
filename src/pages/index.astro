@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import BestSellers from '../components/BestSellers.astro';
+import MenuTabs from '../components/MenuTabs.astro';
+import PromoSection from '../components/PromoSection.astro';
+import About from '../components/About.astro';
+import Reviews from '../components/Reviews.astro';
+import Location from '../components/Location.astro';
+import { getStore } from '../lib/data';
+
+const store = getStore();
+// Fotos oficiais do cardápio (InstaDelivery/iFood do restaurante). Troque por fotos em alta quando disponíveis.
+const heroImage = 'https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202508222055_5049_.jpeg';
+const aboutImage = 'https://static-images.ifood.com.br/pratos/d6df4445-be6d-4437-8f90-64c55b07e973/202302041249_G0K1_i.jpg';
+---
+
+<BaseLayout
+  title={`${store.name} | Frango empanado em sucrilhos em ${store.address.city}`}
+  description={`${store.tagline}. ${store.taglineSecondary}. Delivery e retirada em ${store.address.city} - ${store.address.state}. Faça seu pedido online.`}
+  ogImage={heroImage}
+>
+  <Hero image={heroImage} imageAlt="Porção de frango frito crocante do Capitão Frango Terê" />
+  <BestSellers />
+  <MenuTabs />
+  <PromoSection />
+  <About image={aboutImage} imageAlt="Frango no balde com molhos da casa" />
+  <Reviews />
+  <Location />
+</BaseLayout>
