@@ -26,7 +26,6 @@ const nav = [
         width="44"
         height="44"
         class="size-11 rounded-full ring-2 ring-brasa/40"
-        fetchpriority="high"
       />
       <span class="font-display-wide hidden text-lg uppercase leading-none sm:block">
         Capitão Frango <span class="text-brasa">Terê</span>
@@ -91,26 +90,51 @@ const nav = [
   const header = document.getElementById('site-header')!;
   const toggle = document.getElementById('menu-toggle')!;
   const menu = document.getElementById('mobile-menu')!;
+  const isOpen = () => !menu.hasAttribute('hidden');
 
-  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 24 || !menu.hasAttribute('hidden'));
+  const onScroll = () => header.toggleAttribute('data-scrolled', window.scrollY > 24 || isOpen());
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  const setOpen = (open: boolean) => {
+  const setOpen = (open: boolean, returnFocus = false) => {
     menu.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     document.body.style.overflow = open ? 'hidden' : '';
     onScroll();
+    if (open) menu.querySelector<HTMLElement>('a')?.focus();
+    else if (returnFocus) toggle.focus();
   };
-  toggle.addEventListener('click', () => setOpen(menu.hasAttribute('hidden')));
+  toggle.addEventListener('click', () => setOpen(!isOpen(), true));
   menu.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('a')) setOpen(false);
   });
+
+  // Mantém o foco do teclado dentro do menu aberto (botão de fechar + links)
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !menu.hasAttribute('hidden')) {
-      setOpen(false);
-      toggle.focus();
+    if (!isOpen()) return;
+    if (e.key === 'Escape') {
+      setOpen(false, true);
+      return;
     }
+    if (e.key !== 'Tab') return;
+    const focusables = [toggle, ...menu.querySelectorAll<HTMLElement>('a[href], button')];
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    } else if (!focusables.includes(document.activeElement as HTMLElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+
+  // Ao passar para o layout desktop com o menu aberto, fecha e destrava a rolagem
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (mq) => {
+    if (mq.matches && isOpen()) setOpen(false);
   });
 </script>

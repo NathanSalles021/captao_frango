@@ -5,14 +5,16 @@
  */
 interface Props {
   title: string;
+  /** Classes do contêiner externo (espaçamento). Em produção nada é renderizado. */
+  class?: string;
 }
-const { title } = Astro.props;
+const { title, class: cls } = Astro.props;
 const show = import.meta.env.DEV;
 ---
 
 {
   show && (
-    <aside class="rounded-2xl border-2 border-dashed border-ambar/60 bg-ambar/5 p-5 text-sm text-ambar">
+    <aside class:list={[cls, 'rounded-2xl border-2 border-dashed border-ambar/60 bg-ambar/5 p-5 text-sm text-ambar']}>
       <p class="font-semibold uppercase tracking-wider">Pendente: {title}</p>
       <div class="mt-2 text-creme/80">
         <slot />

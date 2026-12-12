@@ -10,6 +10,7 @@
   --color-brasa: #ff6a13;
   --color-brasa-escura: #e2560a;
   --color-ambar: #ffb547;
+  --color-whatsapp: #1a9c4e;
   --color-creme: #f6efe6;
   --color-cinza: #a39b92;
 
@@ -55,6 +56,15 @@
   }
   .grain {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+}
+
+/* Grade de 2 colunas (640–1023px): centraliza o último card quando sobra sozinho */
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  .grid-orphan > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.75rem);
   }
 }
 

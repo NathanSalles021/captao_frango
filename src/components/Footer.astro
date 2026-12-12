@@ -31,30 +31,30 @@ const year = new Date().getFullYear();
 
       <nav aria-label="Rodapé">
         <h2 class="text-sm font-semibold uppercase tracking-wider text-creme/60">Navegação</h2>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><a class="hover:text-brasa" href="/#mais-vendidos">Mais vendidos</a></li>
-          <li><a class="hover:text-brasa" href="/cardapio">Cardápio completo</a></li>
-          <li><a class="hover:text-brasa" href="/#promocoes">Combos e promoções</a></li>
-          <li><a class="hover:text-brasa" href="/#sobre">O restaurante</a></li>
-          <li><a class="hover:text-brasa" href="/#localizacao">Localização</a></li>
+        <ul class="mt-3 space-y-1 text-sm">
+          <li><a class="inline-flex min-h-8 items-center hover:text-brasa" href="/#mais-vendidos">Mais vendidos</a></li>
+          <li><a class="inline-flex min-h-8 items-center hover:text-brasa" href="/cardapio">Cardápio completo</a></li>
+          <li><a class="inline-flex min-h-8 items-center hover:text-brasa" href="/#promocoes">Combos e promoções</a></li>
+          <li><a class="inline-flex min-h-8 items-center hover:text-brasa" href="/#sobre">O restaurante</a></li>
+          <li><a class="inline-flex min-h-8 items-center hover:text-brasa" href="/#localizacao">Localização</a></li>
         </ul>
       </nav>
 
       <div>
         <h2 class="text-sm font-semibold uppercase tracking-wider text-creme/60">Contato</h2>
-        <ul class="mt-4 space-y-3 text-sm">
+        <ul class="mt-3 space-y-1 text-sm">
           <li>
-            <a class="inline-flex items-center gap-2 hover:text-brasa" href={links.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-section="footer">
+            <a class="inline-flex min-h-8 items-center gap-2 hover:text-brasa" href={links.whatsapp} target="_blank" rel="noopener" data-track="whatsapp_click" data-section="footer">
               <Icon name="whatsapp" class="size-4" /> WhatsApp {formatPhone(store.phone)}
             </a>
           </li>
           <li>
-            <a class="inline-flex items-center gap-2 hover:text-brasa" href={links.instagram} target="_blank" rel="noopener" data-track="instagram_click" data-section="footer">
+            <a class="inline-flex min-h-8 items-center gap-2 hover:text-brasa" href={links.instagram} target="_blank" rel="noopener" data-track="instagram_click" data-section="footer">
               <Icon name="instagram" class="size-4" /> @{store.instagram}
             </a>
           </li>
           <li>
-            <a class="inline-flex items-center gap-2 hover:text-brasa" href={links.phone}>
+            <a class="inline-flex min-h-8 items-center gap-2 hover:text-brasa" href={links.phone}>
               <Icon name="phone" class="size-4" /> Ligar
             </a>
           </li>
@@ -68,7 +68,7 @@ const year = new Date().getFullYear();
           {store.address.neighborhood}<br />
           {store.address.city} - {store.address.state}
         </address>
-        <a class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-ambar hover:underline" href={links.directions} target="_blank" rel="noopener" data-track="directions_click" data-section="footer">
+        <a class="mt-2 inline-flex min-h-8 items-center gap-1 text-sm font-semibold text-ambar hover:underline" href={links.directions} target="_blank" rel="noopener" data-track="directions_click" data-section="footer">
           Como chegar <Icon name="external" class="size-3.5" />
         </a>
       </div>
@@ -78,7 +78,7 @@ const year = new Date().getFullYear();
       <p>© {year} {store.name}. Todos os direitos reservados.</p>
       <p>
         Pedidos processados pelo InstaDelivery. Cardápio e preços conforme {' '}
-        <a href={meta.source} target="_blank" rel="noopener" class="underline hover:text-creme">cardápio oficial</a> em {formatDate(meta.updatedAt)}.
+        <a href={meta.source} target="_blank" rel="noopener" class="inline-block py-1 underline hover:text-creme">cardápio oficial</a> em {formatDate(meta.updatedAt)}.
       </p>
     </div>
   </div>

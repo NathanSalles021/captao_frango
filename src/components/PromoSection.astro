@@ -13,7 +13,7 @@ const items = getPromotions(6);
         <SectionHeading eyebrow="Combos e promoções" title="Para dividir com a galera" id="promocoes-title">
           Ofertas ativas no cardápio oficial. Disponibilidade e valores confirmados no pedido.
         </SectionHeading>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="grid-orphan grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p, i) => (
             <ProductCard product={p} section="promocoes" revealDelay={(i % 3) * 90} />
           ))}

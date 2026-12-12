@@ -10,6 +10,13 @@ interface Props {
 }
 const { image, imageAlt } = Astro.props;
 const store = getStore();
+// Destaca a palavra-chave do slogan oficial, se ela existir no texto
+const highlight = 'sucrilhos';
+const idx = store.tagline.toLowerCase().indexOf(highlight);
+const titleParts =
+  idx >= 0
+    ? [store.tagline.slice(0, idx), store.tagline.slice(idx, idx + highlight.length), store.tagline.slice(idx + highlight.length)]
+    : [store.tagline, '', ''];
 const facts = [
   store.delivery.estimatedTime && { icon: 'clock', label: 'Tempo estimado', value: store.delivery.estimatedTime },
   store.delivery.freeDeliveryAbove && {
@@ -37,7 +44,7 @@ const facts = [
         {store.address.city} · {store.address.state}
       </p>
       <h1 id="hero-title" class="font-display-wide mt-6 text-[2.6rem] uppercase leading-[0.95] sm:text-6xl xl:text-7xl">
-        Frango empanado em <span class="text-brasa">sucrilhos</span>, estilo americano
+        {titleParts[0]}{titleParts[1] && <span class="text-brasa">{titleParts[1]}</span>}{titleParts[2]}
       </h1>
       {
         store.taglineSecondary && (

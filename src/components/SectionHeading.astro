@@ -11,5 +11,5 @@ const { eyebrow, title, id, align = 'left' } = Astro.props;
 <div class:list={['mb-10 max-w-2xl sm:mb-14', align === 'center' && 'mx-auto text-center']} data-reveal>
   <p class="eyebrow">{eyebrow}</p>
   <h2 id={id} class="font-display-wide mt-3 text-3xl uppercase leading-[1.02] sm:text-5xl">{title}</h2>
-  <div class="mt-4 text-cinza sm:text-lg"><slot /></div>
+  {Astro.slots.has('default') && <div class="mt-4 text-cinza sm:text-lg"><slot /></div>}
 </div>

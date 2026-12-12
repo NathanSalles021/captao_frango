@@ -11,8 +11,10 @@ import reviewsJson from '../data/reviews.json';
 import { menuSchema, reviewsSchema, storeSchema, type ProductData } from './schemas';
 
 export type Product = ProductData & {
-  /** Preço "de" só é exibido quando é realmente maior que o preço atual. */
+  /** Preço "de" só é exibido quando liberado em menu.pricing e realmente maior que o preço atual. */
   discount: { from: number; percent: number } | null;
+  /** Texto exibido no card: resumo revisado ou, na falta dele, a descrição original. */
+  displayText: string;
   categoryId: string;
 };
 
@@ -21,14 +23,15 @@ const menu = menuSchema.parse(menuJson);
 const reviews = reviewsSchema.parse(reviewsJson);
 
 function enrich(p: ProductData, categoryId: string): Product {
-  const valid = p.compareAtPrice !== null && p.compareAtPrice > p.price;
-  if (p.compareAtPrice !== null && !valid) {
+  const valid = menu.pricing.showCompareAtPrices && p.compareAtPrice !== null && p.compareAtPrice > p.price;
+  if (menu.pricing.showCompareAtPrices && p.compareAtPrice !== null && p.compareAtPrice <= p.price) {
     console.warn(
       `[menu] "${p.name}" tem preço "de" (${p.compareAtPrice}) menor ou igual ao preço atual (${p.price}). Promoção não será exibida.`,
     );
   }
   return {
     ...p,
+    displayText: p.summary ?? p.description,
     categoryId,
     discount: valid
       ? { from: p.compareAtPrice!, percent: Math.round((1 - p.price / p.compareAtPrice!) * 100) }
@@ -38,8 +41,8 @@ function enrich(p: ProductData, categoryId: string): Product {
 
 const categories = menu.categories.map((c) => ({
   ...c,
-  items: c.items.map((i) => enrich(i, c.id)),
-}));
+  items: c.items.filter((i) => !i.hidden).map((i) => enrich(i, c.id)),
+})).filter((c) => c.items.length > 0);
 
 export type MenuCategory = (typeof categories)[number];
 
@@ -49,14 +52,14 @@ export const getCategories = () => categories;
 export const getMenuCategories = () => categories.filter((c) => c.role === 'menu');
 export const getBestSellers = () => categories.filter((c) => c.role === 'bestSellers').flatMap((c) => c.items);
 
-/** Promoções: a categoria oficial de promoção + combos com desconto real. */
+/** Promoções: a categoria oficial de promoção + combos marcados como "Promoção" no InstaDelivery. */
 export const getPromotions = (limit = 6) => {
   const promoCategory = categories.filter((c) => c.role === 'promo').flatMap((c) => c.items);
-  const discountedCombos = categories
+  const promoCombos = categories
     .filter((c) => c.id.startsWith('combos'))
     .flatMap((c) => c.items)
-    .filter((i) => i.discount);
-  return [...promoCategory, ...discountedCombos].slice(0, limit);
+    .filter((i) => i.flags.promo || i.discount);
+  return [...promoCategory, ...promoCombos].slice(0, limit);
 };
 
 export const getReviews = () => reviews;

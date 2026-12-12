@@ -58,15 +58,13 @@ const fmtDays = (days: number[]) =>
                 <p class="mt-3 text-creme/85">
                   Veja se estamos abertos agora no nosso link de pedido.
                 </p>
-                <div class="mt-4">
-                  <Pending title="horário de funcionamento">
+                <Pending title="horário de funcionamento" class="mt-4">
                     As fontes oficiais estão em conflito:
                     <ul class="mt-1 list-disc pl-5">
                       {store.hours.conflict?.map((c) => <li>{c.source}: {c.text}</li>)}
                     </ul>
                     Confirme o horário e preencha <code>hours.weekly</code> com <code>confirmed: true</code>.
-                  </Pending>
-                </div>
+                </Pending>
               </>
             )
           }
@@ -80,7 +78,7 @@ const fmtDays = (days: number[]) =>
             rel="noopener"
             data-track="whatsapp_click"
             data-section="localizacao"
-            class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-creme/25 font-semibold transition-colors hover:border-[#25d366] hover:text-[#25d366]"
+            class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-creme/25 font-semibold transition-colors hover:border-whatsapp hover:text-whatsapp"
           >
             <Icon name="whatsapp" class="size-5" /> {formatPhone(store.phone)}
           </a>

@@ -46,7 +46,7 @@ const meta = getMenuMeta();
           class="menu-panel mt-8"
         >
           {c.subtitle && <p class="mb-6 text-sm text-cinza">{c.subtitle}</p>}
-          <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid-orphan grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {c.items.map((p, j) => (
               <ProductCard product={p} section={`cardapio-${c.id}`} variant={c.id === 'bebidas' ? 'compact' : 'default'} revealDelay={(j % 3) * 80} />
             ))}

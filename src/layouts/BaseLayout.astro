@@ -6,18 +6,25 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import MobileOrderBar from '../components/MobileOrderBar.astro';
+// Fonte do título principal: pré-carregada para evitar troca visível de fonte no hero
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
 interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  ogImageAlt?: string;
+  /** Impede indexação (ex.: página 404) */
+  noindex?: boolean;
   /** JSON-LD extra (ex.: Menu) */
   structuredData?: Record<string, unknown>[];
 }
 
-const { title, description, ogImage, structuredData = [] } = Astro.props;
+const { title, description, ogImage, ogImageAlt, noindex = false, structuredData = [] } = Astro.props;
 const store = getStore();
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+// Com build.format 'file' o pathname vem como /cardapio.html; a URL pública é /cardapio
+const cleanPath = Astro.url.pathname.replace(/(index)?\.html$/, '');
+const canonical = Astro.site ? new URL(cleanPath, Astro.site).href : undefined;
 
 const restaurant: Record<string, unknown> = {
   '@context': 'https://schema.org',
@@ -37,11 +44,22 @@ const restaurant: Record<string, unknown> = {
     ...(store.address.postalCode ? { postalCode: store.address.postalCode } : {}),
   },
   sameAs: [links.instagram, store.orderUrl],
-  potentialAction: { '@type': 'OrderAction', target: store.orderUrl },
+  potentialAction: {
+    '@type': 'OrderAction',
+    target: {
+      '@type': 'EntryPoint',
+      urlTemplate: store.orderUrl,
+      inLanguage: 'pt-BR',
+      actionPlatform: ['https://schema.org/DesktopWebPlatform', 'https://schema.org/MobileWebPlatform'],
+    },
+  },
   paymentAccepted: store.payments.join(', '),
   currenciesAccepted: 'BRL',
   ...(Astro.site ? { url: Astro.site.href, hasMenu: new URL('/cardapio', Astro.site).href } : {}),
 };
+
+// Escapa "<" para que nenhum texto dos dados consiga fechar a tag <script>
+const toJsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
 
 if (store.hours.confirmed && store.hours.weekly) {
   const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -52,6 +70,7 @@ if (store.hours.confirmed && store.hours.weekly) {
     closes: h.close,
   }));
 }
+const jsonLd = toJsonLd([restaurant, ...structuredData]);
 ---
 
 <!doctype html>
@@ -62,6 +81,7 @@ if (store.hours.confirmed && store.hours.weekly) {
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0e0d0c" />
     <link rel="icon" href={store.logo.src} />
     <link rel="apple-touch-icon" href={store.logo.src} />
@@ -73,13 +93,16 @@ if (store.hours.confirmed && store.hours.weekly) {
     <meta property="og:description" content={description} />
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && ogImageAlt && <meta property="og:image:alt" content={ogImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://static-images.ifood.com.br" crossorigin />
-    <link rel="preconnect" href="https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com" crossorigin />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <!-- Imagens são carregadas sem CORS, então o preconnect também não usa crossorigin -->
+    <link rel="preconnect" href="https://static-images.ifood.com.br" />
+    <link rel="preconnect" href="https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com" />
 
     <script is:inline>document.documentElement.classList.add('js');</script>
-    <script type="application/ld+json" set:html={JSON.stringify([restaurant, ...structuredData])} />
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body class="grain min-h-dvh">
     <a

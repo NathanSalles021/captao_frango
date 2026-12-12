@@ -51,12 +51,10 @@ const has = reviews.items.length > 0;
 
 {
   !has && (
-    <div class="container-site py-10">
-      <Pending title="avaliações de clientes">
+    <Pending title="avaliações de clientes" class="container-site my-10">
         A seção fica oculta no site publicado até existirem avaliações reais. Adicione-as em
         <code>src/data/reviews.json</code> com autor, nota, texto, data e a fonte (ex.: Google), com autorização para
         publicar.
-      </Pending>
-    </div>
+    </Pending>
   )
 }

@@ -12,7 +12,7 @@ const items = getBestSellers();
         <SectionHeading eyebrow="Os favoritos" title="Mais vendidos do mês" id="mais-vendidos-title">
           Os pedidos que a casa destaca como campeões de vendas.
         </SectionHeading>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div class="grid-orphan grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p, i) => (
             <ProductCard product={p} section="mais-vendidos" variant="featured" revealDelay={i * 90} />
           ))}

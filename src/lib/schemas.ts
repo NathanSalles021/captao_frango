@@ -42,12 +42,15 @@ export const storeSchema = z.object({
   /** Texto oficial de apresentação (história). `null` até o restaurante enviar. */
   about: z.string().nullable(),
   sources: z.record(z.string(), url),
-  updatedAt: z.string(),
+  updatedAt: z.iso.date(),
 });
 
 export const productSchema = z.object({
   id: z.number().int(),
   name: z.string().min(1),
+  /** Resumo revisado (fiel à descrição oficial). Exibido no lugar da descrição quando existe. */
+  summary: z.string().min(1).optional(),
+  /** Descrição original do InstaDelivery, mantida como referência. */
   description: z.string(),
   price: z.number().positive(),
   compareAtPrice: z.number().positive().nullable(),
@@ -58,6 +61,10 @@ export const productSchema = z.object({
     new: z.boolean().optional(),
     freeDelivery: z.boolean().optional(),
   }),
+  /** Oculta o item do site sem apagar o dado (ex.: informação inconsistente aguardando confirmação). */
+  hidden: z.boolean().optional(),
+  /** Nota interna de revisão. Nunca é exibida no site. */
+  review: z.string().optional(),
 });
 
 export const categorySchema = z.object({
@@ -69,9 +76,16 @@ export const categorySchema = z.object({
   items: z.array(productSchema).min(1),
 });
 
+const isoDate = z.iso.date();
+
 export const menuSchema = z.object({
   source: url,
-  updatedAt: z.string(),
+  updatedAt: isoDate,
+  pricing: z.object({
+    /** Exibir preço "de" e % de desconto. Só ligar após o restaurante confirmar os valores. */
+    showCompareAtPrices: z.boolean(),
+    note: z.string().optional(),
+  }),
   categories: z.array(categorySchema),
 });
 
@@ -83,7 +97,7 @@ export const reviewsSchema = z.object({
       author: z.string(),
       rating: z.number().min(1).max(5),
       text: z.string().min(1),
-      date: z.string(),
+      date: z.iso.date(),
     }),
   ),
 });
